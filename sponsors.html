@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a0d4c">
+  <meta name="description" content="A six-month, virtual, transatlantic leadership and execution program designed for early-stage female founders and CxOs in science-driven and innovation-based sectors.">
+  <meta property="og:title" content="Global Entrepreneurial Leadership Program | GEP">
+  <meta property="og:description" content="A Program for the Architects of Healthcare’s Future">
+  <meta property="og:type" content="website">
+  <title>Sponsors | GEP</title>
+  <link rel="icon" href="assets/gep-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="sponsors">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="GEP home"><img src="assets/gep-logo.png" alt="GEP" width="928" height="425"><span>GLOBAL ENTREPRENEURIAL<br>LEADERSHIP PROGRAM</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About GEP</a>
+        <div class="nav-drop">
+          <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="programs-menu">Programs <span class="caret" aria-hidden="true"></span></button>
+          <ul class="nav-drop-menu" id="programs-menu" data-program-menu hidden>
+            <li><a href="program.html?year=2027">2027 program <span>Upcoming</span></a></li>
+            <li><a href="program.html?year=2026">2026 program <span>Completed</span></a></li>
+          </ul>
+        </div>
+        <a href="sponsors.html" aria-current="page">Sponsors</a>
+        <a class="btn" href="apply.html">Statement of Interest</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero on-dark">
+      <img class="page-hero-mark" src="assets/gep-icon-white.png" alt="" aria-hidden="true">
+      <div class="wrap">
+        <span class="tag">GEP Sponsorship</span>
+        <h1>Where sponsors<br><strong>make the difference</strong></h1>
+        <p data-content="sponsorIntro">Support GEP's mission to open doors for founders to industry and investor decision-makers.</p>
+        <div class="btn-row"><a class="btn" href="#become-a-sponsor">Become a sponsor</a></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Thank you to our <strong>sponsors</strong></h2>
+        </div>
+        <div class="year-switch year-switch-light" role="tablist" aria-label="Program years" data-sponsor-tabs></div>
+        <div data-sponsor-panel aria-live="polite" class="mt-40"></div>
+      </div>
+    </section>
+
+    <section class="section section-cream" id="become-a-sponsor">
+      <div class="wrap">
+        <div class="section-head">
+          <h2><span data-current-year>2027</span> Sponsorship<br><strong>Opportunities</strong></h2>
+          <p>We are actively seeking sponsors to support talented entrepreneurs in joining GEP. We offer 2 sponsorship packages.</p>
+        </div>
+        <div class="cards cards-2 offer-cards">
+          <article class="card">
+            <span class="tier-tag">Gold Sponsor</span>
+            <h3>Sponsorship of 2 program seats</h3>
+            <ul class="checks"><li>Sponsors have a 1-minute introduction slot during the program kick-off session (prime-time session) and closing session</li><li>Sponsor recognized by name on all LinkedIn posts throughout the duration of the 6-month program</li><li>Sponsor name and logo listed on the program site</li></ul>
+          </article>
+          <article class="card">
+            <span class="tier-tag">Purple Sponsor</span>
+            <h3>Sponsorship of 1 program seat</h3>
+            <ul class="checks"><li>Sponsors have a 1-minute introduction slot during one program session</li><li>Sponsor recognized by name on three LinkedIn posts throughout the 6-month program</li><li>Sponsor name and logo listed on the program site</li></ul>
+          </article>
+        </div>
+        <div class="mt-28 note"><strong>How sponsor funding is allocated</strong><br>Organizations that support the program have flexibility to allocate their contribution to specific founders or to the program generally.</div>
+
+        <div class="mt-64 apply-grid">
+          <div>
+            <div class="mb-30 section-head">
+              <h2>Request to become<br><strong>a sponsor</strong></h2>
+              <p>Sponsors enable a low cost, high-value program for early stage founders.</p>
+            </div>
+          </div>
+          <form class="interest-form" id="sponsor-form">
+            <h2>Sponsorship request</h2>
+            <div class="form-row">
+              <div><label for="sp-name">Name</label><input id="sp-name" name="name" autocomplete="name" required maxlength="100"></div>
+              <div><label for="sp-email">Email</label><input id="sp-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+            </div>
+            <label for="sp-org">Organization</label><input id="sp-org" name="organization" autocomplete="organization" required maxlength="120">
+            <div class="form-row">
+              <div><label for="sp-tier">Sponsorship package</label><select id="sp-tier" name="tier" required><option value="" selected disabled>Select one</option><option>Gold Sponsor</option><option>Purple Sponsor</option><option>Not sure yet</option></select></div>
+              <div><label for="sp-year">Program year</label><select id="sp-year" name="year" required data-sponsor-years><option value="2027">2027</option></select></div>
+            </div>
+            <label for="sp-message">Message <span>(optional)</span></label><textarea id="sp-message" name="message" rows="5" maxlength="1500"></textarea>
+            <label class="consent"><input type="checkbox" required><span>I agree that GEP may use these details to respond to my request.</span></label>
+            <button class="btn" type="submit">Send sponsorship request</button>
+            <p class="form-privacy">Your email app opens with a draft. This website does not store or send form details.</p>
+            <p class="form-status" id="sponsor-form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand"><img src="assets/gep-lockup-white.png" alt="GEP" width="928" height="425"><p>For Female Founders in Healthcare &amp; Life Sciences.<br>6 months | virtual | transatlantic</p></div>
+      <div><h2>PROGRAM</h2><ul><li><a href="about.html">About GEP</a></li><li><a href="program.html">Programs</a></li><li><a href="sponsors.html">Sponsors</a></li><li><a href="sponsors.html#become-a-sponsor">Become a sponsor</a></li><li><a href="apply.html">Statement of Interest</a></li></ul></div>
+      <div><h2>CONTACT</h2><ul><li><a href="mailto:info@healthtechbuild.com?subject=GEP%20inquiry">info@healthtechbuild.com</a></li><li><a href="https://backingherventure.org/" target="_blank" rel="noopener noreferrer">BackingHerVenture</a></li><li><a href="https://healthtechbuild.com/" target="_blank" rel="noopener noreferrer">HealthTech Build</a></li></ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>© <span id="current-year">2026</span> Global Entrepreneurial Leadership Program · Designed and hosted by BackingHerVenture and HealthTech Build</span></div>
+    <div class="footer-gradient" aria-hidden="true"></div>
+  </footer>
+</body>
+</html>

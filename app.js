@@ -1,0 +1,455 @@
+"use strict";
+
+const CM = window.GEP_CONTENT_MANAGER;
+const TITLE_KEYS = new Set(["heroTitle", "storyTitle", "programTitle", "reviewTitle", "partnersTitle"]);
+const TIER_ORDER = ["gold", "purple", "incubator"];
+
+function getSiteData() {
+  try {
+    return CM.readState();
+  } catch (error) {
+    console.error("Could not read saved GEP program data.", error);
+    return CM.createDefaultState();
+  }
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+// "A | B | C" lines from the content manager → arrays of trimmed parts.
+function parseLines(text) {
+  return String(text || "")
+    .split("\n")
+    .map((line) => line.split("|").map((part) => part.trim()))
+    .filter((parts) => parts[0]);
+}
+
+function safeImage(path) {
+  return /^(assets\/[\w\-./]+|https:\/\/\S+)$/.test(path || "") ? path : "";
+}
+
+function safeLink(url) {
+  return /^https?:\/\/\S+$/.test(url || "") ? url : "";
+}
+
+function statusLabel(program) {
+  if (program.status === "completed") return "Completed";
+  return program.year > new Date().getFullYear() ? "Upcoming" : "Current";
+}
+
+function applyContent(content) {
+  document.querySelectorAll("[data-content]").forEach((element) => {
+    const key = element.dataset.content;
+    if (!Object.prototype.hasOwnProperty.call(content, key)) return;
+    const value = content[key] || "";
+    element.textContent = value;
+    if (TITLE_KEYS.has(key)) {
+      const parts = value.split("\n");
+      if (parts.length > 1) {
+        const emphasis = el("strong", "", parts.slice(1).join(" "));
+        element.replaceChildren(document.createTextNode(parts[0]), document.createElement("br"), emphasis);
+      }
+    }
+  });
+  document.querySelectorAll("[data-hide-empty]").forEach((section) => {
+    const fields = [...section.querySelectorAll("[data-content]")];
+    section.hidden = fields.length > 0 && fields.every((field) => !field.textContent.trim());
+  });
+}
+
+function setText(selector, value) {
+  document.querySelectorAll(selector).forEach((element) => {
+    element.textContent = value;
+  });
+}
+
+/* ---------- Navigation ---------- */
+
+function buildProgramMenu(programs, activeYear) {
+  document.querySelectorAll("[data-program-menu]").forEach((menu) => {
+    menu.replaceChildren();
+    for (const program of programs) {
+      const link = el("a");
+      link.href = `program.html?year=${program.year}`;
+      link.append(`${program.year} program `, el("span", "", statusLabel(program)));
+      if (program.year === activeYear) link.setAttribute("aria-current", "page");
+      const item = el("li");
+      item.append(link);
+      menu.append(item);
+    }
+  });
+}
+
+function setUpMenu() {
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#primary-nav");
+  if (!toggle || !nav) return;
+  toggle.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    nav.classList.toggle("is-open", !expanded);
+  });
+  nav.addEventListener("click", (event) => {
+    if (event.target instanceof HTMLElement && event.target.closest("a")) {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+function setUpDropdowns() {
+  const canHover = window.matchMedia("(hover: hover) and (min-width: 761px)");
+  document.querySelectorAll(".nav-drop").forEach((drop) => {
+    const button = drop.querySelector(".nav-drop-toggle");
+    const menu = drop.querySelector(".nav-drop-menu");
+    if (!button || !menu) return;
+    let closeTimer;
+    const setOpen = (open) => {
+      window.clearTimeout(closeTimer);
+      menu.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+    };
+    button.addEventListener("click", () => setOpen(menu.hidden));
+    drop.addEventListener("mouseenter", () => { if (canHover.matches) setOpen(true); });
+    drop.addEventListener("mouseleave", () => {
+      if (canHover.matches) closeTimer = window.setTimeout(() => setOpen(false), 150);
+    });
+    document.addEventListener("click", (event) => {
+      if (!drop.contains(event.target)) setOpen(false);
+    });
+    drop.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  });
+}
+
+/* ---------- Shared builders ---------- */
+
+function buildPerson([name, role, organization, photo, linkedin]) {
+  const item = el("li", "person");
+  const image = safeImage(photo);
+  if (image) {
+    const img = el("img", "person-photo");
+    img.src = image;
+    img.alt = "";
+    img.loading = "lazy";
+    item.append(img);
+  } else {
+    const initials = name.split(/\s+/).filter((word) => /^[A-Za-zÀ-ž]/.test(word)).map((word) => word[0]).slice(0, 2).join("");
+    item.append(el("span", "person-initials", initials.toUpperCase()));
+  }
+  item.append(el("h3", "", name));
+  if (role) item.append(el("p", "", role));
+  if (organization) item.append(el("p", "person-org", organization));
+  const profile = linkedinLink(linkedin, name);
+  if (profile) item.append(profile);
+  return item;
+}
+
+function linkedinLink(url, name) {
+  const href = /^https:\/\/(www\.)?linkedin\.com\/\S+$/.test(url || "") ? url : "";
+  if (!href) return null;
+  const link = el("a", "linkedin-link", "LinkedIn");
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label", `${name} on LinkedIn`);
+  return link;
+}
+
+function buildSponsorLogo([, name, logo, website]) {
+  const item = el("li");
+  const image = safeImage(logo);
+  let content;
+  if (image) {
+    content = el("img");
+    content.src = image;
+    content.alt = name;
+    content.loading = "lazy";
+  } else {
+    content = el("span", "sponsor-name", name);
+  }
+  const href = safeLink(website);
+  if (href) {
+    const link = el("a");
+    link.href = href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.append(content);
+    item.append(link);
+  } else {
+    item.append(content);
+  }
+  return item;
+}
+
+function groupSponsors(text) {
+  const groups = new Map();
+  for (const parts of parseLines(text)) {
+    if (parts.length < 2) parts.unshift("Sponsor");
+    const tier = parts[0];
+    const key = tier.toLowerCase();
+    if (!groups.has(key)) groups.set(key, { tier, sponsors: [] });
+    groups.get(key).sponsors.push(parts);
+  }
+  return [...groups.entries()]
+    .sort(([a], [b]) => {
+      const rank = (key) => (TIER_ORDER.includes(key) ? TIER_ORDER.indexOf(key) : TIER_ORDER.length);
+      return rank(a) - rank(b);
+    })
+    .map(([key, group]) => ({ key, ...group }));
+}
+
+/* ---------- Pages ---------- */
+
+function renderHome(state, completed) {
+  const latest = completed[0];
+  document.querySelectorAll("[data-cohort-teaser]").forEach((element) => {
+    element.hidden = !latest;
+  });
+  document.querySelectorAll("[data-cohort-link]").forEach((link) => {
+    if (latest) link.href = `program.html?year=${latest.year}#cohort`;
+  });
+  setText("[data-cohort-year]", latest ? String(latest.year) : "");
+}
+
+function renderProgramPage(state, programs, current) {
+  const params = new URLSearchParams(window.location.search);
+  const requested = Number(params.get("year"));
+  const program = programs.find((item) => item.year === requested) || current || programs[0];
+  if (!program) return;
+  const fields = program.fields;
+  const content = { ...window.GEP_DEFAULT_CONTENT, ...state.siteContent, ...fields };
+  applyContent(content);
+
+  document.title = `GEP ${program.year} program | GEP`;
+  setText("[data-program-year]", String(program.year));
+  document.querySelectorAll("[data-program-dates-wrap]").forEach((element) => {
+    element.hidden = !fields.programDates.trim();
+  });
+  buildProgramMenu(programs, program.year);
+
+  document.querySelectorAll("[data-year-switch]").forEach((nav) => {
+    nav.replaceChildren();
+    for (const item of programs) {
+      const link = el("a", "", `${item.year} · ${statusLabel(item)}`);
+      link.href = `program.html?year=${item.year}`;
+      if (item === program) link.setAttribute("aria-current", "page");
+      nav.append(link);
+    }
+  });
+
+  const sessions = [1, 2, 3, 4, 5, 6]
+    .map((n) => ({ month: fields[`session${n}Month`], title: fields[`session${n}Title`], body: fields[`session${n}Body`] }))
+    .filter((session) => session.title.trim());
+  document.querySelectorAll("[data-sessions]").forEach((list) => {
+    list.replaceChildren(...sessions.map((session) => {
+      const item = el("li");
+      item.append(el("span", "month", session.month), el("h3", "", session.title));
+      if (session.body) item.append(el("p", "", session.body));
+      return item;
+    }));
+  });
+  document.querySelectorAll("[data-sessions-section]").forEach((section) => {
+    section.hidden = sessions.length === 0;
+  });
+
+  const speakers = parseLines(fields.speakers);
+  document.querySelectorAll("[data-speakers]").forEach((list) => {
+    list.replaceChildren(...speakers.map(buildPerson));
+  });
+  document.querySelectorAll("[data-speakers-section]").forEach((section) => {
+    section.hidden = speakers.length === 0;
+  });
+
+  const hasCohort = program.status === "completed" && CM.cohortKeys.some((key) => fields[key].trim());
+  document.querySelectorAll("[data-cohort-section]").forEach((section) => {
+    section.hidden = !hasCohort;
+  });
+
+  const sponsors = parseLines(fields.sponsors);
+  document.querySelectorAll("[data-program-sponsors]").forEach((list) => {
+    list.replaceChildren(...sponsors.map((parts) => buildSponsorLogo(parts.length < 2 ? ["", ...parts] : parts)));
+  });
+  document.querySelectorAll("[data-program-sponsors-section]").forEach((section) => {
+    section.hidden = sponsors.length === 0;
+  });
+  document.querySelectorAll("[data-sponsors-link]").forEach((link) => {
+    link.href = `sponsors.html?year=${program.year}`;
+  });
+}
+
+function renderAbout(state) {
+  const team = parseLines(state.siteContent.leadershipTeam);
+  document.querySelectorAll("[data-leadership]").forEach((list) => {
+    list.replaceChildren(...team.map(buildPerson));
+    list.closest("section").hidden = team.length === 0;
+  });
+}
+
+function renderSponsorPanel(panel, program, current) {
+  panel.replaceChildren();
+  const groups = groupSponsors(program.fields.sponsors);
+  if (!groups.length) {
+    const empty = el("div", "sponsor-empty");
+    empty.append(el("strong", "", `${program.year} Sponsorship Opportunities`));
+    const text = el("p", "", "We are actively seeking sponsors to support talented entrepreneurs in joining GEP. ");
+    const link = el("a", "text-link", "Become a sponsor");
+    link.href = "#become-a-sponsor";
+    text.append(link);
+    empty.append(text);
+    panel.append(empty);
+    return;
+  }
+  const tiers = el("div", "sponsor-tiers");
+  const sideBySide = groups.filter((group) => group.key === "gold" || group.key === "purple").length === 2;
+  for (const group of groups) {
+    const box = el("section", `sponsor-tier tier-${group.key.replace(/[^a-z]/g, "")}`);
+    if (!sideBySide || (group.key !== "gold" && group.key !== "purple")) box.classList.add("sponsor-tier-wide");
+    box.setAttribute("aria-label", `${group.tier} sponsors`);
+    box.append(el("span", "sponsor-tier-label", `✦ ${group.tier}`));
+    const list = el("ul", "sponsor-logos");
+    list.append(...group.sponsors.map(buildSponsorLogo));
+    box.append(list);
+    tiers.append(box);
+  }
+  panel.append(tiers);
+}
+
+function renderSponsorsPage(state, programs, current) {
+  const tabs = document.querySelector("[data-sponsor-tabs]");
+  const panel = document.querySelector("[data-sponsor-panel]");
+  if (tabs && panel && programs.length) {
+    const params = new URLSearchParams(window.location.search);
+    const requested = programs.find((item) => item.year === Number(params.get("year")));
+    const withSponsors = programs.filter((item) => parseLines(item.fields.sponsors).length);
+    let selected = requested || (current && parseLines(current.fields.sponsors).length ? current : withSponsors[0] || current || programs[0]);
+    const buttons = [];
+    const select = (program, focus) => {
+      selected = program;
+      for (const button of buttons) {
+        const active = button.dataset.year === String(program.year);
+        button.setAttribute("aria-selected", String(active));
+        button.tabIndex = active ? 0 : -1;
+        if (active && focus) button.focus();
+      }
+      renderSponsorPanel(panel, program, current);
+    };
+    tabs.replaceChildren();
+    panel.id = "sponsor-panel";
+    panel.setAttribute("role", "tabpanel");
+    programs.forEach((program, index) => {
+      const button = el("button", "", `${program.year} · ${statusLabel(program)}`);
+      button.type = "button";
+      button.id = `sponsor-tab-${program.year}`;
+      button.dataset.year = String(program.year);
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-controls", "sponsor-panel");
+      button.addEventListener("click", () => select(program));
+      button.addEventListener("keydown", (event) => {
+        const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        if (step) select(programs[(index + step + programs.length) % programs.length], true);
+      });
+      buttons.push(button);
+      tabs.append(button);
+    });
+    select(selected);
+  }
+
+  const yearSelect = document.querySelector("[data-sponsor-years]");
+  if (yearSelect) {
+    const base = current ? current.year : new Date().getFullYear();
+    yearSelect.replaceChildren(...[base, base + 1].map((year) => el("option", "", String(year))), el("option", "", "Not sure yet"));
+  }
+}
+
+/* ---------- Forms (open a drafted email) ---------- */
+
+function setUpMailForm(formSelector, statusSelector, buildMessage) {
+  const form = document.querySelector(formSelector);
+  const status = document.querySelector(statusSelector);
+  if (!form || !status) return;
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const { subject, body } = buildMessage(new FormData(form));
+    status.textContent = "Your email app should open with a draft. Review it before sending.";
+    window.location.href = `mailto:info@healthtechbuild.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+}
+
+function setUpForms(currentYear) {
+  setUpMailForm("#interest-form", "#form-status", (data) => ({
+    subject: `GEP ${currentYear} Statement of Interest · ${data.get("firstName")} ${data.get("lastName")}`,
+    body: [
+      `First name: ${data.get("firstName")}`,
+      `Last name: ${data.get("lastName")}`,
+      `Preferred email: ${data.get("email")}`,
+      `Location: ${data.get("location")}`,
+      `Country: ${data.get("country")}`,
+      `Time zone: ${data.get("timeZone")}`,
+      `LinkedIn profile: ${data.get("linkedin")}`,
+      "",
+      "What I am building and the problem I am solving:",
+      data.get("statement")
+    ].join("\n")
+  }));
+  setUpMailForm("#sponsor-form", "#sponsor-form-status", (data) => ({
+    subject: `GEP ${data.get("year")} sponsorship request · ${data.get("organization")}`,
+    body: [
+      `Sponsorship package: ${data.get("tier")}`,
+      `Program year: ${data.get("year")}`,
+      `Name: ${data.get("name")}`,
+      `Email: ${data.get("email")}`,
+      `Organization: ${data.get("organization")}`,
+      "",
+      "Message:",
+      data.get("message") || "—"
+    ].join("\n")
+  }));
+}
+
+/* ---------- Start ---------- */
+
+function renderSite() {
+  const state = getSiteData();
+  const programs = state.programs
+    .filter((program) => program.status !== "draft")
+    .sort((a, b) => b.year - a.year);
+  const current = programs.find((program) => program.id === state.currentProgramId);
+  const completed = programs.filter((program) => program.status === "completed");
+  const page = document.body.dataset.page;
+
+  buildProgramMenu(programs, null);
+
+  if (page !== "program") {
+    const content = { ...window.GEP_DEFAULT_CONTENT, ...state.siteContent, ...(current ? current.fields : {}) };
+    for (const key of CM.cohortKeys) content[key] = completed[0] ? completed[0].fields[key] : "";
+    applyContent(content);
+  }
+  if (page === "index") renderHome(state, completed);
+  if (page === "program") renderProgramPage(state, programs, current);
+  if (page === "about") renderAbout(state);
+  if (page === "sponsors") renderSponsorsPage(state, programs, current);
+
+  setText("[data-current-year]", current ? String(current.year) : "");
+  setUpForms(current ? current.year : "");
+
+  if (window.location.hash) {
+    const target = document.querySelector(window.location.hash);
+    if (target) target.scrollIntoView();
+  }
+}
+
+renderSite();
+setUpMenu();
+setUpDropdowns();
+const yearElement = document.querySelector("#current-year");
+if (yearElement) yearElement.textContent = String(new Date().getFullYear());

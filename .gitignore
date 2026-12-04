@@ -1,0 +1,14 @@
+# Local-only content manager (edits are stored in the browser only, not useful on the live site)
+admin.html
+admin.js
+admin.css
+# Netlify-style headers file; Render uses render.yaml instead
+_headers
+# Unused assets
+assets/gep-lockup.png
+assets/gep-logo-plum.png
+assets/gep-logo-white.png
+# System files
+desktop.ini
+.DS_Store
+Thumbs.db
