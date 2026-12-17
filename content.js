@@ -72,7 +72,7 @@ window.GEP_DEFAULT_CONTENT = Object.freeze({
   countriesNote: "Seven countries represented: US, Germany, Israel, UK, France, Portugal, Austria.",
   partnersTitle: "A collaboration of nonprofits\nin the US & Europe",
   partnersIntro: "A strategic transatlantic collaboration of nonprofits dedicated to scaling innovation in the industry, working across the biopharma, medtech & healthtech sectors.",
-  partnerBhv: "A boutique, international non-profit advancing women founders and entrepreneurial leaders across the healthcare and life-science ecosystem. Registered in Germany as e.V.",
+  partnerBhv: "Backing Her Venture is an international community of senior healthcare executives, investors and serial entrepreneurs who are shaping ventures in therapeutics, medtech and digital health. Registered in Germany as e.V.",
   partnerHtb: "HealthTech Build Inc. is a US 501(c)(6) nonprofit with a mission to give healthcare innovators access to the network, knowledge and tools to accelerate impactful technologies for better health outcomes.",
   leadershipIntro: "Our program is led by industry veterans with deep expertise across the pharmaceutical, biotech, and healthcare sectors — leveraging decades of collective experience and high impact international networks to navigate the complexities of global health innovation.",
   leadershipTeam: [
