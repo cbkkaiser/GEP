@@ -418,3 +418,36 @@ img { max-width: 100%; display: block; }
 .hosted-by a:hover { color: var(--white); border-bottom-color: var(--white); }
 #partners { scroll-margin-top: 90px; }
 .value-cards .card h3 { font-size: 20px; }
+
+/* ---------- Session timeline (upcoming programs) ---------- */
+.sessions.sessions-timeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 8px; border-top: 0; }
+.sessions-timeline .timeline-card { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--white); overflow: hidden; }
+.timeline-head { padding: 12px 16px 10px; color: var(--white); background: var(--plum); }
+.timeline-card-2 .timeline-head { background: #6a2c8f; }
+.timeline-card-3 .timeline-head { background: #7b3aa6; }
+.timeline-card-4 .timeline-head { background: #6c6630; }
+.timeline-card-5 .timeline-head { background: #85763a; }
+.timeline-card-6 .timeline-head { background: #b08d22; }
+.timeline-label { display: block; font-size: 12px; font-weight: bold; letter-spacing: .08em; text-transform: uppercase; }
+.timeline-month { display: block; font-size: 34px; font-weight: bold; line-height: 1.1; letter-spacing: .02em; text-transform: uppercase; }
+.timeline-body { display: flex; flex: 1; flex-direction: column; padding: 16px 16px 14px; }
+.sessions-timeline .timeline-body h3 { margin-bottom: 8px; font-size: 18px; line-height: 1.25; }
+.sessions-timeline .timeline-body p { font-size: 15px; line-height: 1.45; }
+.timeline-duration { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.timeline-body > :nth-last-child(2) { margin-bottom: 18px; }
+.circles-row { display: grid; grid-template-columns: 1fr 3fr; gap: 14px; margin-top: 14px; }
+.circles-row > div { padding: 14px 18px; border: 1px solid var(--line); border-left: 4px solid var(--plum); border-radius: 6px; background: var(--white); }
+.circles-row strong { display: block; color: var(--plum); font-size: 16px; }
+.circles-row span { color: var(--muted); font-size: 15px; }
+.circles-row[hidden] { display: none; }
+@media (max-width: 1040px) {
+  .sessions.sessions-timeline { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 760px) {
+  .sessions.sessions-timeline { grid-template-columns: repeat(2, 1fr); }
+  .sessions-timeline .timeline-card { display: flex; }
+  .circles-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .sessions.sessions-timeline { grid-template-columns: 1fr; }
+}

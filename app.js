@@ -132,6 +132,35 @@ function setUpDropdowns() {
 
 /* ---------- Shared builders ---------- */
 
+function buildSessionRow(session) {
+  const item = el("li");
+  item.append(el("span", "month", session.month), el("h3", "", session.title));
+  if (session.body) item.append(el("p", "", session.body));
+  return item;
+}
+
+function buildTimelineSession(session, index) {
+  const [monthPart, ...tagParts] = String(session.month || "").split("·").map((part) => part.trim());
+  const tag = tagParts.join(" · ");
+  const parts = String(session.body || "").split("·").map((part) => part.trim()).filter(Boolean);
+  const durationAt = parts.findIndex((part) => /^\d+\s*min\b/i.test(part));
+  const description = (durationAt === -1 ? parts : parts.slice(0, durationAt)).join(" · ");
+  const duration = durationAt === -1 ? "" : parts.slice(durationAt).join(" · ");
+
+  const item = el("li", `timeline-card timeline-card-${index + 1}`);
+  const head = el("div", "timeline-head");
+  head.append(el("span", "timeline-label", tag ? `★ ${tag}` : `Session ${index + 1}`));
+  const month = el("span", "timeline-month", monthPart.slice(0, 3));
+  month.title = monthPart;
+  head.append(month);
+  const body = el("div", "timeline-body");
+  body.append(el("h3", "", session.title));
+  if (description) body.append(el("p", "", description));
+  if (duration) body.append(el("span", "timeline-duration", duration));
+  item.append(head, body);
+  return item;
+}
+
 function buildPerson([name, role, organization, photo, linkedin]) {
   const item = el("li", "person");
   const image = safeImage(photo);
@@ -257,16 +286,16 @@ function renderProgramPage(state, programs, current) {
   const sessions = [1, 2, 3, 4, 5, 6]
     .map((n) => ({ month: fields[`session${n}Month`], title: fields[`session${n}Title`], body: fields[`session${n}Body`] }))
     .filter((session) => session.title.trim());
+  const timeline = !isPast;
   document.querySelectorAll("[data-sessions]").forEach((list) => {
-    list.replaceChildren(...sessions.map((session) => {
-      const item = el("li");
-      item.append(el("span", "month", session.month), el("h3", "", session.title));
-      if (session.body) item.append(el("p", "", session.body));
-      return item;
-    }));
+    list.classList.toggle("sessions-timeline", timeline);
+    list.replaceChildren(...sessions.map((session, index) => timeline ? buildTimelineSession(session, index) : buildSessionRow(session)));
   });
   document.querySelectorAll("[data-sessions-section]").forEach((section) => {
     section.hidden = sessions.length === 0;
+  });
+  document.querySelectorAll("[data-circles-row]").forEach((row) => {
+    row.hidden = !timeline || sessions.length === 0;
   });
 
   const speakers = parseLines(fields.speakers);
