@@ -373,7 +373,8 @@ img { max-width: 100%; display: block; }
 .team-group-title { margin: 0 0 28px; color: var(--bronze); font-size: 15px; font-weight: bold; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
 
 /* ---------- Notify link (Program hero) ---------- */
-.page-hero .notify-line { max-width: none; margin: 18px 0 0; }
+.page-hero .notify-prefix { margin: 22px 0 0; color: var(--gold); font-weight: bold; }
+.page-hero .hero-actions { margin: 26px 0 30px; }
 .notify-link { color: var(--gold); font-weight: bold; text-decoration: underline; text-underline-offset: 4px; }
 .notify-link::after { content: " \2192"; }
 .notify-link:hover { color: var(--white); }
