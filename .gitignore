@@ -12,3 +12,6 @@ assets/gep-logo-white.png
 desktop.ini
 .DS_Store
 Thumbs.db
+
+# Brevo email templates (pasted into Brevo, not part of the website)
+brevo-emails/
