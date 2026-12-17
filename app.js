@@ -381,7 +381,7 @@ function renderSponsorsPage(state, programs, current) {
 
 /* ---------- External form links (Brevo) ---------- */
 
-// Paste the Brevo form URLs here. Until a URL is set, the button opens an email to info@healthtechbuild.com.
+// Paste the Brevo form URLs here. Until a URL is set, the button opens an email to info@gep-program.com.
 const FORM_LINKS = {
   interest: "",
   sponsor: "",
