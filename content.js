@@ -54,6 +54,21 @@ window.GEP_DEFAULT_CONTENT = Object.freeze({
   testimonial: "“GEP made my world bigger. … Sitting in a circle with women who share the same ambition and the same doubts was empowering. I’m leaving with sharper thinking and a much bigger map.”",
   testimonialName: "Ahed Almalla",
   testimonialRole: "RENATRIX · Germany",
+  testimonialsTitle: "What founders\nvalued most",
+  testimonialsIntro: "In our cohort's own words: testimonials shared by 2026 participants.",
+  testimonials: [
+    "Community | As a biotech founder and CEO, the GEP program enabled valuable insights and sisterhood beyond any accelerator or mentoring.",
+    "Investor sessions & pitching | The investor sessions and pitching opportunities provided valuable insights, practical feedback, and new perspectives on scaling our businesses.",
+    "Expert speakers | Excellent program and I learned a lot from each of the sessions! The topic and content of the sessions were great and the selection of speakers was excellent!",
+    "Peer circles | The program created a space where we could be open, ask hard questions, and cheer each other on, and I walked away with colleagues and friends I can rely on and learn from for years to come.",
+    "Program design | The GEP program combined four very powerful factors for me: international setting, female founders, healthcare innovation, 100% virtual.",
+    "Global network | Beyond the professional insights, it was the openness, shared experiences, and genuine connections that made this journey so meaningful.",
+    "Women leaders | Industry-specific guidance from experienced women leaders – highly recommended!",
+    "Curation | The careful selection process of the start-ups and speakers for the program ensured a true value add of every session.",
+    "New perspectives | Six months of expert insights, practical advice, and a great founder community. GEP helped me see my venture from new perspectives.",
+    "Network & support | Beyond the knowledge gained, it is the strong network, mutual support, and inspiring exchange that make this program truly special.",
+    "Recommendation | I would recommend this program to any woman founder ready to grow her company and her leadership."
+  ].join("\n"),
   countriesNote: "Seven countries represented: US, Germany, Israel, UK, France, Portugal, Austria.",
   partnersTitle: "A collaboration of nonprofits\nin the US & Europe",
   partnersIntro: "A strategic transatlantic collaboration of nonprofits dedicated to scaling innovation in the industry, working across the biopharma, medtech & healthtech sectors.",
@@ -95,7 +110,8 @@ const programKeys = [
 ];
 const cohortKeys = [
   "reviewTitle", "reviewIntro", "statFounders", "statCountries", "statSpeakers",
-  "statRating", "testimonial", "testimonialName", "testimonialRole", "countriesNote"
+  "statRating", "testimonial", "testimonialName", "testimonialRole", "countriesNote",
+  "testimonialsTitle", "testimonialsIntro", "testimonials"
 ];
 // Year-specific lists that are never copied into next year's draft.
 const recordKeys = ["speakers", "sponsors"];
@@ -143,7 +159,10 @@ const completed2026 = {
   testimonial: window.GEP_DEFAULT_CONTENT.testimonial,
   testimonialName: window.GEP_DEFAULT_CONTENT.testimonialName,
   testimonialRole: window.GEP_DEFAULT_CONTENT.testimonialRole,
-  countriesNote: window.GEP_DEFAULT_CONTENT.countriesNote
+  countriesNote: window.GEP_DEFAULT_CONTENT.countriesNote,
+  testimonialsTitle: window.GEP_DEFAULT_CONTENT.testimonialsTitle,
+  testimonialsIntro: window.GEP_DEFAULT_CONTENT.testimonialsIntro,
+  testimonials: window.GEP_DEFAULT_CONTENT.testimonials
 };
 const emptyProgramFields = Object.fromEntries(programKeys.map((key) => [key, ""]));
 const emptyCohortFields = Object.fromEntries(cohortKeys.map((key) => [key, ""]));

@@ -1,7 +1,7 @@
 "use strict";
 
 const CM = window.GEP_CONTENT_MANAGER;
-const TITLE_KEYS = new Set(["heroTitle", "storyTitle", "programTitle", "reviewTitle", "partnersTitle"]);
+const TITLE_KEYS = new Set(["heroTitle", "storyTitle", "programTitle", "reviewTitle", "partnersTitle", "testimonialsTitle"]);
 const TIER_ORDER = ["gold", "purple", "incubator"];
 
 function getSiteData() {
@@ -280,6 +280,21 @@ function renderProgramPage(state, programs, current) {
   const hasCohort = program.status === "completed" && CM.cohortKeys.some((key) => fields[key].trim());
   document.querySelectorAll("[data-cohort-section]").forEach((section) => {
     section.hidden = !hasCohort;
+  });
+
+  const testimonials = parseLines(fields.testimonials);
+  document.querySelectorAll("[data-testimonials]").forEach((list) => {
+    list.replaceChildren(...testimonials.map((parts) => {
+      const quote = parts.length > 1 ? parts.slice(1).join(" | ") : parts[0];
+      const theme = parts.length > 1 ? parts[0] : "";
+      const item = el("li", "testimonial-card");
+      if (theme) item.append(el("span", "testimonial-theme", theme));
+      item.append(el("blockquote", "", `“${quote}”`));
+      return item;
+    }));
+  });
+  document.querySelectorAll("[data-testimonials-section]").forEach((section) => {
+    section.hidden = testimonials.length === 0;
   });
 
   const sponsors = parseLines(fields.sponsors);

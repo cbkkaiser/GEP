@@ -385,3 +385,11 @@ img { max-width: 100%; display: block; }
 .tier-list .tier-gold { background: var(--bronze); }
 .tier-list .tier-purple { background: var(--plum); }
 .tier-list .tier-incubator { background: var(--muted); }
+
+/* ---------- Testimonial wall (completed programs) ---------- */
+.testimonial-wall { columns: 3 300px; column-gap: 22px; margin: 0; padding: 0; list-style: none; }
+.testimonial-card { break-inside: avoid; margin: 0 0 22px; padding: 26px 28px; border-top: 4px solid var(--bronze); background: var(--white); box-shadow: 0 1px 0 var(--line); }
+.testimonial-card:nth-child(3n+2) { border-top-color: var(--plum); }
+.testimonial-card:nth-child(3n) { border-top-color: var(--gold); }
+.testimonial-theme { display: block; margin-bottom: 12px; color: var(--bronze); font-size: 13px; font-weight: bold; letter-spacing: .12em; text-transform: uppercase; }
+.testimonial-card blockquote { margin: 0; color: var(--plum); font-size: 17px; line-height: 1.6; }
