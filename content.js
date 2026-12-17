@@ -10,7 +10,7 @@ window.GEP_DEFAULT_CONTENT = Object.freeze({
   storyTitle: "We understand\nthe challenges founders face",
   storyLead: "Access to decision-makers, financial resources, ecosystem support and peer networks matter for early stage ventures.",
   storyBody: "Access beyond local geographies gives early stage ventures a strong competitive advantage.",
-  aboutIntro: "For women CEO founders and executive founding teams with early-stage ventures in health and life sciences. Global, accelerator-level impact that fits alongside building the business, and a global network that lasts.",
+  aboutIntro: "For women CEO founders and executive founding teams with early-stage ventures in health and life sciences. Expert sessions, confidential peer circles and a lasting global network that fit alongside building the business.",
   aboutBody: "It is where executive leadership meets the agility of entrepreneurial thinking & where the human challenges – from personal resilience to board dynamics – matter if entrepreneurs are to lead as effectively as they innovate. It is about empowering women & allies to architect & lead new structures.",
   benefit1Title: "Industry introductions & insights from decision makers and investors",
   benefit1Body: "",
