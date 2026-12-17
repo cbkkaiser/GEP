@@ -73,7 +73,7 @@ window.GEP_DEFAULT_CONTENT = Object.freeze({
     "Garima Bhardwaj-Ohlendorf | Head of Clinical Incubator, BIH, Charité | | assets/team/garima-bhardwaj-ohlendorf.jpg | https://www.linkedin.com/in/garima-bhardwaj/"
   ].join("\n"),
   sponsorIntro: "Support GEP's mission to open doors for founders to industry and investor decision-makers. Share insights and expertise as speakers in our program. Enable a low cost, high-value program for early stage founders.",
-  interestIntro: "If you are interested in learning more about the program and pricing, submit your interest now. Financial support is available for eligible candidates."
+  interestIntro: "If you are interested in learning more about the program and pricing, submit your interest now."
 });
 
 const sharedKeys = [
