@@ -441,3 +441,7 @@ img { max-width: 100%; display: block; }
   .compare td.col-gep::before { color: var(--gold); }
   .compare-close { font-size: 17px; }
 }
+.page-hero .hosted-by { margin-top: 14px; font-size: 16px; }
+.hosted-by a { color: var(--gold); font-weight: bold; text-decoration: none; border-bottom: 1px solid rgba(199,179,90,.6); }
+.hosted-by a:hover { color: var(--white); border-bottom-color: var(--white); }
+#partners { scroll-margin-top: 90px; }
