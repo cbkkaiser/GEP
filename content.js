@@ -76,16 +76,16 @@ window.GEP_DEFAULT_CONTENT = Object.freeze({
   partnerHtb: "HealthTech Build Inc. is a US 501(c)(6) nonprofit with a mission to give healthcare innovators access to the network, knowledge and tools to accelerate impactful technologies for better health outcomes.",
   leadershipIntro: "Our program is led by industry veterans with deep expertise across the pharmaceutical, biotech, and healthcare sectors — leveraging decades of collective experience and high impact international networks to navigate the complexities of global health innovation.",
   leadershipTeam: [
-    "Kathrin Schoenborn | Founder & Chair / Strategic Advisor / Business Angel | | assets/team/kathrin-schoenborn.jpg | https://www.linkedin.com/in/kathrin-schoenborn/",
-    "Jen Sato | Founder & CEO · Health & Life Science Ecosystem Builder · Advisor | | assets/team/jen-sato.jpg | https://www.linkedin.com/in/jennifer-m-sato/",
-    "Natalya Baltrukovich | Founder & Vice Chair / Pharma BD Leader / Early-Stage Investor | | assets/team/natalya-baltrukovich.jpg | https://www.linkedin.com/in/dr-baltrukovich-natalya-mba-phd-b5284081/",
-    "Carina Kaiser | Pharma Industry Executive · Driving Innovation & Growth | | assets/team/carina-kaiser.jpg | https://www.linkedin.com/in/carina-kaiser-pharmd/"
+    "Kathrin Schoenborn | | | assets/team/kathrin-schoenborn.jpg | https://www.linkedin.com/in/kathrin-schoenborn/",
+    "Jen Sato | | | assets/team/jen-sato.jpg | https://www.linkedin.com/in/jennifer-m-sato/",
+    "Natalya Baltrukovich | | | assets/team/natalya-baltrukovich.jpg | https://www.linkedin.com/in/dr-baltrukovich-natalya-mba-phd-b5284081/",
+    "Carina Kaiser | | | assets/team/carina-kaiser.jpg | https://www.linkedin.com/in/carina-kaiser-pharmd/"
   ].join("\n"),
   programTeam: [
-    "Sarah Hosein | Executive Coach · Operations, Strategy & Innovation · MIT MBA | | assets/team/sarah-hosein.jpg | https://www.linkedin.com/in/sarah-hosein-8b381a65/",
-    "Tatyana Staneva | Fractional Executive / Business Angel | | assets/team/tatyana-staneva.jpg | https://www.linkedin.com/in/tatyanastaneva/",
-    "Tan Chui Mae | Co-Founder Biotech VC Fund · Strategy, Operations & Leadership | | assets/team/tan-chui-mae.jpg | https://www.linkedin.com/in/tanchuimae/",
-    "Garima Bhardwaj-Ohlendorf | Head of Clinical Incubator, BIH, Charité | | assets/team/garima-bhardwaj-ohlendorf.jpg | https://www.linkedin.com/in/garima-bhardwaj/"
+    "Sarah Hosein | | | assets/team/sarah-hosein.jpg | https://www.linkedin.com/in/sarah-hosein-8b381a65/",
+    "Tatyana Staneva | | | assets/team/tatyana-staneva.jpg | https://www.linkedin.com/in/tatyanastaneva/",
+    "Tan Chui Mae | | | assets/team/tan-chui-mae.jpg | https://www.linkedin.com/in/tanchuimae/",
+    "Garima Bhardwaj-Ohlendorf | | | assets/team/garima-bhardwaj-ohlendorf.jpg | https://www.linkedin.com/in/garima-bhardwaj/"
   ].join("\n"),
   sponsorIntro: "Support GEP's mission to open doors for founders to industry and investor decision-makers. Share insights and expertise as speakers in our program. Enable a high-value program for early stage founders.",
   interestIntro: "If you are interested in learning more about the program and pricing, submit your interest now."
