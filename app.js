@@ -385,7 +385,7 @@ function renderSponsorsPage(state, programs, current) {
 const FORM_LINKS = {
   interest: "https://324515e7.sibforms.com/serve/MUIFAGrx2fekMtXaQm9DV35rz2ZQcOL8SxrbjEzFYkStZdpUAVxzFhH0VwPqIWXl5q5cqgvsAAT-ZkFr4knFpqn-53t1dgyoMJtYEWJ3Nv9OnsPvcGjmpx9hQwRtVgfWkU2AkG3COIuF1mrj7-gsoUDhhf_WANXoaGlNgVtnbu9qspmOBEutfYq-DMQrEUwXQ4lL234bykDxJszzhA==",
   sponsor: "https://324515e7.sibforms.com/serve/MUIFAKYYZSoc1RyBLEthIEXkFsuG4KoWwzYlDpfax2H3JVCd5n62CMUWVn0NRgB8ZDSBfTmIVnXmU7UqFT6n6Alh-_5j0NHH8qw4ojBpBK0AzO3M-6PHcq1w3ZgN8BSKByyKHKbePdOOL6b2lTBiNPGh8TTDLrlA2JGKPTHvWXbXjz9w8wGC0iEQhEIsuGb7A3cVQlIuui5rJskqvA==",
-  notify: ""
+  notify: "https://324515e7.sibforms.com/serve/MUIFAGobP7i6RvPoRBYTD253NHNEP08Jzc71wF4xVz1ffaNCYSDfxzgR9ihy_vvgtdF3p8LB2JZMMxMhE3-3Xa58GEgIEQ1PyGNA_goNsnwOWLRyKLJjOaDPS1ksZmRHGToxI7fjs7p-_OAoi6YkOI5P0RwS_o8wFjI3j7oibu_LHsWeICYKbPaNPvLefolEaX3vCNBaY4on7Fc25Q=="
 };
 
 function setUpFormLinks() {
