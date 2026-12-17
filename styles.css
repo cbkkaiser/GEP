@@ -102,6 +102,8 @@ img { max-width: 100%; display: block; }
 .split-text p + p { margin-top: 16px; }
 .split-text p { color: var(--muted); }
 .split-media img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.quote-portrait { display: flex; justify-content: flex-end; }
+.quote-portrait img { max-width: 400px; aspect-ratio: 1 / 1; }
 
 /* ---------- Cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
@@ -280,6 +282,7 @@ img { max-width: 100%; display: block; }
   .home-hero { grid-template-columns: 1fr; }
   .home-hero-copy { padding: 64px 32px; }
   .home-hero-media { min-height: 360px; }
+  .quote-portrait { justify-content: center; }
   .cards { grid-template-columns: 1fr; }
   .split, .apply-grid { grid-template-columns: 1fr; gap: 44px; }
   .sessions li { grid-template-columns: 150px 1fr; }
