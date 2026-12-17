@@ -272,15 +272,6 @@ img { max-width: 100%; display: block; }
 .sponsor-empty strong { display: block; margin-bottom: 8px; color: var(--plum); font-size: 22px; font-weight: 400; }
 .sponsor-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 56px; list-style: none; padding: 0; }
 .sponsor-strip img { max-height: 46px; max-width: 200px; width: auto; }
-.offer-cards .card { display: flex; flex-direction: column; }
-.offer-cards .card .tier-tag { align-self: flex-start; margin-bottom: 18px; padding: 3px 14px; border-radius: 999px; background: var(--plum); color: var(--white); font-size: 13px; font-weight: bold; letter-spacing: .06em; text-transform: uppercase; }
-.offer-cards .card:nth-child(1) .tier-tag { background: var(--bronze); }
-.offer-cards .card:nth-child(3) .tier-tag { background: var(--muted); }
-.offer-cards .card:nth-child(3) { border-top-color: var(--muted); }
-.offer-cards .card:nth-child(1) { border-top-color: var(--bronze); }
-.offer-cards .card:nth-child(2) { border-top-color: var(--plum); }
-.offer-cards .checks { margin-top: 18px; }
-.offer-cards .checks li { font-size: 15px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1040px) {
@@ -386,3 +377,10 @@ img { max-width: 100%; display: block; }
 .notify-link { color: var(--gold); font-weight: bold; text-decoration: underline; text-underline-offset: 4px; }
 .notify-link::after { content: " \2192"; }
 .notify-link:hover { color: var(--white); }
+
+/* ---------- Sponsorship tiers (names only) ---------- */
+.tier-list { display: flex; flex-wrap: wrap; gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+.tier-list li { padding: 12px 24px; border-radius: 6px; color: var(--white); font-size: 16px; font-weight: bold; letter-spacing: .06em; text-transform: uppercase; }
+.tier-list .tier-gold { background: var(--bronze); }
+.tier-list .tier-purple { background: var(--plum); }
+.tier-list .tier-incubator { background: var(--muted); }
