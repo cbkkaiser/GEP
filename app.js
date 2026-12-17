@@ -383,7 +383,7 @@ function renderSponsorsPage(state, programs, current) {
 
 // Paste the Brevo form URLs here. Until a URL is set, the button opens an email to info@gep-program.com.
 const FORM_LINKS = {
-  interest: "",
+  interest: "https://324515e7.sibforms.com/serve/MUIFAGrx2fekMtXaQm9DV35rz2ZQcOL8SxrbjEzFYkStZdpUAVxzFhH0VwPqIWXl5q5cqgvsAAT-ZkFr4knFpqn-53t1dgyoMJtYEWJ3Nv9OnsPvcGjmpx9hQwRtVgfWkU2AkG3COIuF1mrj7-gsoUDhhf_WANXoaGlNgVtnbu9qspmOBEutfYq-DMQrEUwXQ4lL234bykDxJszzhA==",
   sponsor: "",
   notify: ""
 };
