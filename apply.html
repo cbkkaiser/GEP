@@ -61,25 +61,13 @@
           <p class="note">Submit a Statement of Interest to receive program pricing. Financial support is available for eligible candidates.</p>
         </div>
 
-        <form class="interest-form" id="interest-form">
+        <div class="link-panel">
           <h2>Statement of Interest</h2>
-          <div class="form-row">
-            <div><label for="first-name">First name</label><input id="first-name" name="firstName" autocomplete="given-name" required maxlength="60"></div>
-            <div><label for="last-name">Last name</label><input id="last-name" name="lastName" autocomplete="family-name" required maxlength="60"></div>
-          </div>
-          <label for="email">Preferred email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
-          <div class="form-row">
-            <div><label for="location">Location</label><input id="location" name="location" autocomplete="address-level2" required maxlength="80"></div>
-            <div><label for="country">Country</label><input id="country" name="country" autocomplete="country-name" required maxlength="60"></div>
-          </div>
-          <label for="time-zone">Time zone</label><input id="time-zone" name="timeZone" required maxlength="60">
-          <label for="linkedin">Please provide link to your LinkedIn profile</label><input id="linkedin" name="linkedin" type="url" required maxlength="200" placeholder="https://www.linkedin.com/in/...">
-          <label for="statement">Describe what you are building and the problem you are solving <span>(70 words or less)</span></label><textarea id="statement" name="statement" rows="6" maxlength="600" required></textarea>
-          <label class="consent"><input type="checkbox" required><span>I agree that GEP may use these details to respond to my Statement of Interest.</span></label>
-          <button class="btn" type="submit">Submit Statement of Interest</button>
-          <p class="form-privacy">Thank you for taking the time to contact us. We will respond within 5 business days. Your email app opens with a draft; this website does not store form details.</p>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        </form>
+          <p>Tell us who you are and describe what you are building and the problem you are solving (70 words or less).</p>
+          <a class="btn" href="mailto:info@healthtechbuild.com?subject=GEP%20Statement%20of%20Interest" data-form-link="interest">Submit Statement of Interest</a>
+          <a class="btn btn-outline" href="mailto:info@healthtechbuild.com?subject=GEP%20-%20notify%20me%20when%20registration%20opens" data-form-link="notify">Notify me when registration opens</a>
+          <p class="link-panel-note">Thank you for taking the time to contact us. We will respond within 5 business days.</p>
+        </div>
       </div>
     </section>
   </main>

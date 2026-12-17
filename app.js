@@ -372,58 +372,25 @@ function renderSponsorsPage(state, programs, current) {
     });
     select(selected);
   }
-
-  const yearSelect = document.querySelector("[data-sponsor-years]");
-  if (yearSelect) {
-    const base = current ? current.year : new Date().getFullYear();
-    yearSelect.replaceChildren(...[base, base + 1].map((year) => el("option", "", String(year))), el("option", "", "Not sure yet"));
-  }
 }
 
-/* ---------- Forms (open a drafted email) ---------- */
+/* ---------- External form links (Brevo) ---------- */
 
-function setUpMailForm(formSelector, statusSelector, buildMessage) {
-  const form = document.querySelector(formSelector);
-  const status = document.querySelector(statusSelector);
-  if (!form || !status) return;
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    const { subject, body } = buildMessage(new FormData(form));
-    status.textContent = "Your email app should open with a draft. Review it before sending.";
-    window.location.href = `mailto:info@healthtechbuild.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+// Paste the Brevo form URLs here. Until a URL is set, the button opens an email to info@healthtechbuild.com.
+const FORM_LINKS = {
+  interest: "",
+  sponsor: "",
+  notify: ""
+};
+
+function setUpFormLinks() {
+  document.querySelectorAll("[data-form-link]").forEach((link) => {
+    const url = FORM_LINKS[link.dataset.formLink];
+    if (!/^https:\/\//.test(url || "")) return;
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
   });
-}
-
-function setUpForms(currentYear) {
-  setUpMailForm("#interest-form", "#form-status", (data) => ({
-    subject: `GEP ${currentYear} Statement of Interest · ${data.get("firstName")} ${data.get("lastName")}`,
-    body: [
-      `First name: ${data.get("firstName")}`,
-      `Last name: ${data.get("lastName")}`,
-      `Preferred email: ${data.get("email")}`,
-      `Location: ${data.get("location")}`,
-      `Country: ${data.get("country")}`,
-      `Time zone: ${data.get("timeZone")}`,
-      `LinkedIn profile: ${data.get("linkedin")}`,
-      "",
-      "What I am building and the problem I am solving:",
-      data.get("statement")
-    ].join("\n")
-  }));
-  setUpMailForm("#sponsor-form", "#sponsor-form-status", (data) => ({
-    subject: `GEP ${data.get("year")} sponsorship request · ${data.get("organization")}`,
-    body: [
-      `Sponsorship package: ${data.get("tier")}`,
-      `Program year: ${data.get("year")}`,
-      `Name: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
-      `Organization: ${data.get("organization")}`,
-      "",
-      "Message:",
-      data.get("message") || "—"
-    ].join("\n")
-  }));
 }
 
 /* ---------- Start ---------- */
@@ -450,7 +417,7 @@ function renderSite() {
   if (page === "sponsors") renderSponsorsPage(state, programs, current);
 
   setText("[data-current-year]", current ? String(current.year) : "");
-  setUpForms(current ? current.year : "");
+  setUpFormLinks();
 
   if (window.location.hash) {
     const target = document.querySelector(window.location.hash);
