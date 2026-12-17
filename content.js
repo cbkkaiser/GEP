@@ -20,7 +20,7 @@ window.GEP_DEFAULT_CONTENT = Object.freeze({
   benefit3Body: "",
   benefit4Title: "Feedback to strengthen pitch presentations and investor readiness",
   programTitle: "2027 Program\nStructure & Content",
-  programIntro: "GEP is virtual and has two components: peer circles and monthly programming. Program commitment is 2-3 hours per month.",
+  programIntro: "GEP is virtual and has two components: peer circles and monthly programming with expert sessions and interactive Q&A sessions. Program commitment is 2-3 hours per month.",
   session1Title: "Program overview and keynote",
   session1Month: "MAY · KICK-OFF",
   session1Body: "Global cohort introductions · 90 min",
