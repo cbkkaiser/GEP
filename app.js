@@ -236,6 +236,11 @@ function renderProgramPage(state, programs, current) {
   });
   buildProgramMenu(programs, program.year);
 
+  const isPast = program.status === "completed";
+  const nextYear = current && current.year > program.year ? `${current.year} ` : "";
+  setText("[data-notify-prefix]", isPast ? "This program has been completed. " : "");
+  setText("[data-notify-year]", isPast ? nextYear : "");
+
   document.querySelectorAll("[data-year-switch]").forEach((nav) => {
     nav.replaceChildren();
     for (const item of programs) {
