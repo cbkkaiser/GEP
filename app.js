@@ -287,11 +287,21 @@ function renderProgramPage(state, programs, current) {
 }
 
 function renderAbout(state) {
-  const team = parseLines(state.siteContent.leadershipTeam);
-  document.querySelectorAll("[data-leadership]").forEach((list) => {
-    list.replaceChildren(...team.map(buildPerson));
-    list.closest("section").hidden = team.length === 0;
+  const groups = [
+    ["[data-leadership]", parseLines(state.siteContent.leadershipTeam)],
+    ["[data-program-team]", parseLines(state.siteContent.programTeam)]
+  ];
+  let total = 0;
+  groups.forEach(([selector, people]) => {
+    total += people.length;
+    document.querySelectorAll(selector).forEach((list) => {
+      list.replaceChildren(...people.map(buildPerson));
+      const group = list.closest("[data-team-group]");
+      if (group) group.hidden = people.length === 0;
+    });
   });
+  const section = document.getElementById("leadership");
+  if (section) section.hidden = total === 0;
 }
 
 function renderSponsorPanel(panel, program, current) {

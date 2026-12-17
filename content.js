@@ -64,7 +64,9 @@ window.GEP_DEFAULT_CONTENT = Object.freeze({
     "Kathrin Schoenborn | Founder & Chair / Strategic Advisor / Business Angel | | assets/team/kathrin-schoenborn.jpg | https://www.linkedin.com/in/kathrin-schoenborn/",
     "Jen Sato | Founder & CEO · Health & Life Science Ecosystem Builder · Advisor | | assets/team/jen-sato.jpg | https://www.linkedin.com/in/jennifer-m-sato/",
     "Natalya Baltrukovich | Founder & Vice Chair / Pharma BD Leader / Early-Stage Investor | | assets/team/natalya-baltrukovich.jpg | https://www.linkedin.com/in/dr-baltrukovich-natalya-mba-phd-b5284081/",
-    "Carina Kaiser | Pharma Industry Executive · Driving Innovation & Growth | | assets/team/carina-kaiser.jpg | https://www.linkedin.com/in/carina-kaiser-pharmd/",
+    "Carina Kaiser | Pharma Industry Executive · Driving Innovation & Growth | | assets/team/carina-kaiser.jpg | https://www.linkedin.com/in/carina-kaiser-pharmd/"
+  ].join("\n"),
+  programTeam: [
     "Sarah Hosein | Executive Coach · Operations, Strategy & Innovation · MIT MBA | | assets/team/sarah-hosein.jpg | https://www.linkedin.com/in/sarah-hosein-8b381a65/",
     "Tatyana Staneva | Fractional Executive / Business Angel | | assets/team/tatyana-staneva.jpg | https://www.linkedin.com/in/tatyanastaneva/",
     "Tan Chui Mae | Co-Founder Biotech VC Fund · Strategy, Operations & Leadership | | assets/team/tan-chui-mae.jpg | https://www.linkedin.com/in/tanchuimae/",
@@ -78,7 +80,7 @@ const sharedKeys = [
   "storyTitle", "storyLead", "storyBody", "aboutIntro", "aboutBody",
   "benefit1Title", "benefit1Body", "benefit2Title", "benefit2Body", "benefit3Title", "benefit3Body", "benefit4Title",
   "partnersTitle", "partnersIntro", "partnerBhv", "partnerHtb",
-  "leadershipIntro", "leadershipTeam", "sponsorIntro", "interestIntro"
+  "leadershipIntro", "leadershipTeam", "programTeam", "sponsorIntro", "interestIntro"
 ];
 const programKeys = [
   "heroTitle", "heroIntro", "heroSupport", "programDates", "programTitle", "programIntro",

@@ -384,3 +384,7 @@ img { max-width: 100%; display: block; }
 .mb-24 { margin-bottom: 24px; } .mb-30 { margin-bottom: 30px; } .mb-36 { margin-bottom: 36px; } .mb-44 { margin-bottom: 44px; }
 .mt-28 { margin-top: 28px; } .mt-40 { margin-top: 40px; } .mt-56 { margin-top: 56px; } .mt-64 { margin-top: 64px; }
 .text-center { text-align: center; } .self-start { align-self: flex-start; } .muted { color: var(--muted); }
+
+/* ---------- Team groups (About) ---------- */
+.team-group + .team-group { margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--line); }
+.team-group-title { margin: 0 0 28px; color: var(--bronze); font-size: 15px; font-weight: bold; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
