@@ -78,7 +78,7 @@ window.GEP_DEFAULT_CONTENT = Object.freeze({
   leadershipTeam: [
     "Kathrin Schoenborn | | | assets/team/kathrin-schoenborn.jpg | https://www.linkedin.com/in/kathrin-schoenborn/",
     "Jen Sato | | | assets/team/jen-sato.jpg | https://www.linkedin.com/in/jennifer-m-sato/",
-    "Natalya Baltrukovich | | | assets/team/natalya-baltrukovich.jpg | https://www.linkedin.com/in/dr-baltrukovich-natalya-mba-phd-b5284081/",
+    "Natalya Baltrukovich | | | assets/team/natalya-baltrukovich.jpg | https://www.linkedin.com/in/natalya-baltrukovich-b5284081/",
     "Carina Kaiser | | | assets/team/carina-kaiser.jpg | https://www.linkedin.com/in/carina-kaiser-pharmd/"
   ].join("\n"),
   programTeam: [
