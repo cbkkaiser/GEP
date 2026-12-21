@@ -79,7 +79,7 @@ img { max-width: 100%; display: block; }
 .page-hero { position: relative; overflow: hidden; padding: 80px 0 76px; background: var(--plum); color: var(--white); }
 .page-hero h1 { max-width: 820px; margin-bottom: 20px; font-size: clamp(36px, 4.4vw, 54px); font-weight: 400; }
 .page-hero p { max-width: 720px; color: #ebdfec; font-size: 19px; }
-.page-hero-mark { position: absolute; right: -60px; top: 50%; width: 340px; transform: translateY(-50%); opacity: .12; pointer-events: none; }
+.page-hero-mark { position: absolute; right: max(-60px, calc((100% - var(--wrap)) / 2 - 60px)); top: 50%; width: 340px; transform: translateY(-50%); opacity: .12; pointer-events: none; }
 
 /* ---------- Sections ---------- */
 .section { padding: 96px 0; }
@@ -139,7 +139,7 @@ img { max-width: 100%; display: block; }
 .band { position: relative; overflow: hidden; padding: 88px 0; background: var(--plum); color: var(--white); }
 .band h2 { margin-bottom: 16px; font-size: clamp(30px, 3.4vw, 44px); font-weight: 400; }
 .band p { max-width: 680px; color: #ebdfec; font-size: 18px; }
-.band-mark { position: absolute; right: -50px; bottom: -60px; width: 300px; opacity: .1; pointer-events: none; }
+.band-mark { position: absolute; right: max(-50px, calc((100% - var(--wrap)) / 2 - 50px)); bottom: -60px; width: 300px; opacity: .1; pointer-events: none; }
 .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
 .cta-inner .btn-row { margin-top: 0; flex-shrink: 0; flex-direction: column; align-items: stretch; }
 
@@ -470,3 +470,9 @@ img { max-width: 100%; display: block; }
   .hero-collage > img:nth-child(n + 16) { display: none; }
 }
 @media (min-width: 1500px) { .home-hero { grid-template-columns: 1fr 1fr; } .home-hero-copy { padding-right: 24px; } .home-hero-media { padding-left: 24px; } }
+/* Wide screens: keep the hero inside the same centered column as the header and page content */
+@media (min-width: 1041px) {
+  .home-hero { padding-inline: max(0px, calc((100% - var(--wrap)) / 2)); }
+  .home-hero-copy { padding-left: 32px; }
+  .home-hero-media { justify-content: flex-end; }
+}
