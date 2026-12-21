@@ -4,7 +4,7 @@
 // 2027 sponsorship & pricing flyers, 2026 Sponsor Impact Summary).
 window.GEP_DEFAULT_CONTENT = Object.freeze({
   heroTitle: "A Program for the\nArchitects of Healthcare’s Future",
-  heroIntro: "For Early-Stage Female Founders in Healthcare & Life Sciences",
+  heroIntro: "For women leading early-stage health and life science ventures",
   heroSupport: "GEP is about providing the strategic tools, the global network & the advanced mindset required to scale businesses & elevate impact worldwide.",
   programDates: "MAY — OCTOBER",
   storyTitle: "We understand\nthe challenges founders face",
