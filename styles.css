@@ -482,3 +482,13 @@ img { max-width: 100%; display: block; }
 @media (min-width: 1041px) {
   .hero-photo { position: relative; inset: auto; width: min(100%, calc((min(100svh - 89px, 700px) - 48px) * 4 / 3), 960px); height: auto; aspect-ratio: 4 / 3; border-radius: 6px; box-shadow: 0 18px 40px rgba(0, 0, 0, .25); }
 }
+
+/* Home: team teaser (overlapping round photos) */
+.team-teaser { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.team-teaser-copy.section-head { margin-bottom: 0; }
+.team-stack { display: flex; flex-wrap: nowrap; justify-content: center; margin: 0; padding: 0 0 0 18px; list-style: none; }
+.team-stack-item { margin-left: -18px; }
+.team-stack-item img { width: 80px; height: 80px; border: 4px solid var(--white); border-radius: 50%; object-fit: cover; box-shadow: 0 8px 20px rgba(40, 10, 50, .18); transition: transform .15s; }
+.team-stack-item img:hover { transform: translateY(-4px); }
+@media (max-width: 1040px) { .team-teaser { grid-template-columns: 1fr; gap: 32px; } .team-stack { justify-content: flex-start; } }
+@media (max-width: 480px) { .team-stack-item img { width: 50px; height: 50px; border-width: 3px; } .team-stack-item { margin-left: -12px; } .team-stack { padding-left: 12px; } }

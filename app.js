@@ -338,6 +338,29 @@ function renderProgramPage(state, programs, current) {
   });
 }
 
+function renderTeamStack(state) {
+  const people = [...parseLines(state.siteContent.leadershipTeam), ...parseLines(state.siteContent.programTeam)];
+  document.querySelectorAll("[data-team-stack]").forEach((list) => {
+    const items = people.map(([name, , , photo]) => {
+      const image = safeImage(photo);
+      if (!image) return null;
+      const item = el("li", "team-stack-item");
+      const img = el("img");
+      img.src = image;
+      img.alt = name;
+      img.title = name;
+      img.loading = "lazy";
+      img.width = 160;
+      img.height = 160;
+      item.append(img);
+      return item;
+    }).filter(Boolean);
+    list.replaceChildren(...items);
+    const section = list.closest("section");
+    if (section) section.hidden = items.length === 0;
+  });
+}
+
 function renderAbout(state) {
   const groups = [
     ["[data-leadership]", parseLines(state.siteContent.leadershipTeam)],
@@ -466,6 +489,7 @@ function renderSite() {
   if (page === "index") renderHome(state, completed);
   if (page === "program") renderProgramPage(state, programs, current);
   if (page === "about") renderAbout(state);
+  renderTeamStack(state);
   if (page === "sponsors") renderSponsorsPage(state, programs, current);
 
   setText("[data-current-year]", current ? String(current.year) : "");
