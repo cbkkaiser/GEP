@@ -114,6 +114,9 @@ function setUpDropdowns() {
       button.setAttribute("aria-expanded", String(open));
     };
     button.addEventListener("click", () => setOpen(menu.hidden));
+    menu.addEventListener("click", (event) => {
+      if (event.target instanceof HTMLElement && event.target.closest("a")) setOpen(false);
+    });
     drop.addEventListener("mouseenter", () => { if (canHover.matches) setOpen(true); });
     drop.addEventListener("mouseleave", () => {
       if (canHover.matches) closeTimer = window.setTimeout(() => setOpen(false), 150);

@@ -23,7 +23,13 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="about.html">About GEP</a>
+        <div class="nav-drop">
+          <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="about-menu">About GEP <span class="caret" aria-hidden="true"></span></button>
+          <ul class="nav-drop-menu" id="about-menu" hidden>
+            <li><a href="about.html">About GEP</a></li>
+            <li><a href="about.html#leadership">Our Team</a></li>
+          </ul>
+        </div>
         <div class="nav-drop">
           <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="programs-menu">Programs <span class="caret" aria-hidden="true"></span></button>
           <ul class="nav-drop-menu" id="programs-menu" data-program-menu hidden>
