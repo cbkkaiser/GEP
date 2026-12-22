@@ -164,6 +164,15 @@ function buildTimelineSession(session, index) {
   return item;
 }
 
+function buildTestimonial(parts) {
+  const quote = parts.length > 1 ? parts.slice(1).join(" | ") : parts[0];
+  const theme = parts.length > 1 ? parts[0] : "";
+  const item = el("li", "testimonial-card");
+  if (theme) item.append(el("span", "testimonial-theme", theme));
+  item.append(el("blockquote", "", `“${quote}”`));
+  return item;
+}
+
 function buildPerson([name, role, organization, photo, linkedin]) {
   const item = el("li", "person");
   const image = safeImage(photo);
@@ -250,6 +259,17 @@ function renderHome(state, completed) {
     if (latest) link.href = `program.html?year=${latest.year}#cohort`;
   });
   setText("[data-cohort-year]", latest ? String(latest.year) : "");
+  document.querySelectorAll("[data-testimonials-link]").forEach((link) => {
+    if (latest) link.href = `program.html?year=${latest.year}#testimonials`;
+  });
+  const testimonials = latest ? parseLines(latest.fields.testimonials) : [];
+  document.querySelectorAll("[data-testimonials-pick]").forEach((list) => {
+    const wanted = list.dataset.testimonialsPick.split("|").map((theme) => theme.trim().toLowerCase());
+    let picked = testimonials.filter((parts) => parts.length > 1 && wanted.includes(parts[0].toLowerCase()));
+    if (picked.length < 3) picked = picked.concat(testimonials.filter((parts) => !picked.includes(parts))).slice(0, 3);
+    list.replaceChildren(...picked.map(buildTestimonial));
+    list.hidden = picked.length === 0;
+  });
 }
 
 function renderProgramPage(state, programs, current) {
@@ -315,14 +335,7 @@ function renderProgramPage(state, programs, current) {
 
   const testimonials = parseLines(fields.testimonials);
   document.querySelectorAll("[data-testimonials]").forEach((list) => {
-    list.replaceChildren(...testimonials.map((parts) => {
-      const quote = parts.length > 1 ? parts.slice(1).join(" | ") : parts[0];
-      const theme = parts.length > 1 ? parts[0] : "";
-      const item = el("li", "testimonial-card");
-      if (theme) item.append(el("span", "testimonial-theme", theme));
-      item.append(el("blockquote", "", `“${quote}”`));
-      return item;
-    }));
+    list.replaceChildren(...testimonials.map(buildTestimonial));
   });
   document.querySelectorAll("[data-testimonials-section]").forEach((section) => {
     section.hidden = testimonials.length === 0;

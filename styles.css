@@ -496,3 +496,10 @@ img { max-width: 100%; display: block; }
 .team-stack-item img:hover { transform: translateY(-4px); }
 @media (max-width: 1040px) { .team-teaser { grid-template-columns: 1fr; gap: 32px; } .team-stack { justify-content: flex-start; } }
 @media (max-width: 480px) { .team-stack-item img { width: 50px; height: 50px; border-width: 3px; } .team-stack-item { margin-left: -12px; } .team-stack { padding-left: 12px; } }
+
+/* Home: founder quotes */
+.testimonial-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 44px 0 0; padding: 0; list-style: none; }
+.testimonial-row .testimonial-card { margin: 0; background: var(--cream); }
+.testimonial-row[hidden] { display: none; }
+.stats-note { margin-top: 36px; color: #efe5f0; font-size: 16px; }
+@media (max-width: 1040px) { .testimonial-row { grid-template-columns: 1fr; } }
