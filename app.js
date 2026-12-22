@@ -269,12 +269,11 @@ function renderProgramPage(state, programs, current) {
   buildProgramMenu(programs, program.year);
 
   const isPast = program.status === "completed";
-  const nextYear = current && current.year > program.year ? `${current.year} ` : "";
   document.querySelectorAll("[data-notify-prefix]").forEach((element) => {
     element.textContent = isPast ? "This program has been completed." : "";
     element.hidden = !isPast;
   });
-  setText("[data-notify-label]", `Notify me when ${isPast ? nextYear : ""}registration opens`);
+  setText("[data-notify-label]", "Notify me when program selection begins (March)");
 
   document.querySelectorAll("[data-year-switch]").forEach((nav) => {
     nav.replaceChildren();
