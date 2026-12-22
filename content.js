@@ -35,7 +35,7 @@ window.GEP_DEFAULT_CONTENT = Object.freeze({
   session4Body: "Speaker session and interactive Q&A · 90 min",
   session5Title: "The art of the high-stakes pitch",
   session5Month: "SEPTEMBER",
-  session5Body: "3-min pitches with professional feedback · 60 min · two sessions",
+  session5Body: "Pitches with professional feedback · 60 min · two sessions",
   session6Title: "Program wrap-up and network session",
   session6Month: "OCTOBER · WRAP-UP",
   session6Body: "How to leverage this network going forward · 60 min",
