@@ -294,6 +294,9 @@ function renderProgramPage(state, programs, current) {
     element.hidden = !isPast;
   });
   setText("[data-notify-label]", "Notify me when program selection begins (March)");
+  document.querySelectorAll("[data-hero-actions]").forEach((element) => {
+    element.hidden = isPast;
+  });
 
   document.querySelectorAll("[data-year-switch]").forEach((nav) => {
     nav.replaceChildren();

@@ -118,7 +118,7 @@ const recordKeys = ["speakers", "sponsors"];
 const currentFields = Object.fromEntries(programKeys.map((key) => [key, window.GEP_DEFAULT_CONTENT[key]]));
 const program2026 = {
   programDates: "MAY — OCTOBER",
-  programTitle: "2026 Sample Program\nStructure & Content",
+  programTitle: "2026 Program\nStructure & Content",
   programIntro: "A six-month transatlantic program for female founders building companies in health tech, biopharma and digital health. It pairs expert knowledge with a trusted international peer network, fully virtual so founders can join from anywhere.",
   session1Month: "MAY 7", session1Title: "Kickoff and keynote", session1Body: "All participants describe the problem they are solving & what they want to get from the program",
   session2Month: "JUNE 18", session2Title: "Building a Board & Mastering Board Dynamics", session2Body: "Leading the board & synthesizing conflicting perspectives · Selecting advisors based on stage-specific challenges · Accelerating advice to execution",
