@@ -5,7 +5,7 @@
 window.GEP_DEFAULT_CONTENT = Object.freeze({
   heroTitle: "A Program for the\nArchitects of Healthcare’s Future",
   heroIntro: "For women leading early-stage health and life science ventures",
-  heroSupport: "GEP is about providing the strategic tools, the global network & the advanced mindset required to scale businesses & elevate impact worldwide.",
+  heroSupport: "GEP is about providing the strategic tools, the global network & advanced mindset required to scale a business & elevate impact worldwide.",
   programDates: "MAY — OCTOBER",
   storyTitle: "We understand\nthe challenges founders face",
   storyLead: "Access to decision-makers, financial resources, ecosystem support and peer networks matter for early stage ventures.",
