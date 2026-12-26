@@ -4,9 +4,11 @@ AddDefaultCharset UTF-8
 AddCharset UTF-8 .html .css .js .txt
 Options -Indexes
 
-# Send gep-program.com (without www) to www.gep-program.com
+# Send every visitor to https://www.gep-program.com
+# (http -> https, and gep-program.com without www -> www)
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^gep-program\.com$ [NC]
   RewriteRule ^(.*)$ https://www.gep-program.com/$1 [R=301,L]
 </IfModule>
